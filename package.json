@@ -1,0 +1,17 @@
+{
+  "name": "opencode-gateway",
+  "version": "1.0.0",
+  "description": "OpenCode API Gateway untuk Vercel — pakai OpenCode dari perangkat lokal maupun Vercel via satu API, dengan fallback otomatis.",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "local:serve": "bash scripts/local-serve.sh",
+    "test": "node --test test/gateway.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
