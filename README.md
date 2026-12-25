@@ -1,2 +1,0 @@
-# GOTP
-Gmail OTP services
