@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/api/opencode/:path*", "destination": "/api/proxy?path=:path*" }
+  ],
+  "functions": {
+    "api/chat.js": { "maxDuration": 300 },
+    "api/proxy.js": { "maxDuration": 300 },
+    "api/health.js": { "maxDuration": 10 }
+  }
+}
