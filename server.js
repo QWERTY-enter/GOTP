@@ -14,6 +14,7 @@
 const http = require('http');
 const health = require('./api/health');
 const chat = require('./api/chat');
+const models = require('./api/models');
 const proxy = require('./api/proxy');
 
 function parseBody(req) {
@@ -47,6 +48,7 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (pathname === '/api/health') return await health(req, res);
+    if (pathname === '/api/models') return await models(req, res);
     if (pathname === '/api/chat') return await chat(req, res);
     if (pathname.startsWith('/api/opencode/')) {
       req.query.path = pathname.slice('/api/opencode/'.length);
@@ -56,7 +58,7 @@ const server = http.createServer(async (req, res) => {
     res.setHeader('Content-Type', 'application/json');
     res.end(JSON.stringify({
       error: 'not_found',
-      endpoints: ['GET /api/health', 'POST /api/chat', 'ANY /api/opencode/*'],
+      endpoints: ['GET /api/health', 'GET /api/models', 'POST /api/chat', 'ANY /api/opencode/*'],
     }));
   } catch (err) {
     res.statusCode = 500;
@@ -69,6 +71,8 @@ const PORT = parseInt(process.env.PORT || '3000', 10);
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`opencode-gateway listening on http://0.0.0.0:${PORT}`);
   console.log(`  GET  /api/health`);
+  console.log(`  GET  /api/models`);
   console.log(`  POST /api/chat`);
   console.log(`  ANY  /api/opencode/*`);
+  console.log(`  auth : ${(process.env.API_KEY || '').trim() ? 'API_KEY wajib' : 'terbuka (tanpa key)'}`);
 });

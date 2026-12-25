@@ -1,0 +1,19 @@
+# Caddy: HTTPS otomatis (Let's Encrypt) + reverse proxy ke 9Router.
+# Ganti 9r.domainmu.com dengan domain/subdomain milikmu.
+# Jalankan: caddy run --config Caddyfile
+
+9r.domainmu.com {
+	encode zstd gzip
+
+	# Dashboard + API dalam satu host.
+	reverse_proxy 127.0.0.1:20128 {
+		# Streaming SSE dari 9Router harus tidak di-buffer.
+		flush_interval -1
+		header_up X-Forwarded-Proto {scheme}
+	}
+
+	log {
+		output file /var/log/caddy/9router.log
+		format json
+	}
+}

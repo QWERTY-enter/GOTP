@@ -6,6 +6,7 @@
   "functions": {
     "api/chat.js": { "maxDuration": 300 },
     "api/proxy.js": { "maxDuration": 300 },
-    "api/health.js": { "maxDuration": 10 }
+    "api/health.js": { "maxDuration": 30 },
+    "api/models.js": { "maxDuration": 15 }
   }
 }

@@ -1,4 +1,35 @@
-# OpenCode Gateway — Pakai OpenCode dari Perangkat & Vercel via Satu API
+# OpenCode Gateway — Satu API dari Perangkat, Vercel, dan Provider Gratis
+
+Ada **dua mode**. Pilih sesuai kebutuhan:
+
+| | Mode A: Tanpa OpenCode & tanpa API key | Mode B: Dengan OpenCode / 9Router |
+|---|---|---|
+| Install di perangkat | ❌ tidak perlu | ✅ perlu (`opencode serve`) |
+| API key | ❌ tidak perlu | opsional |
+| Jalan di Vercel Hobby | ✅ ya, langsung | ⚠️ hanya sebagai proxy |
+| Kontrol penuh (root/terminal) | ❌ | ✅ di host sendiri |
+
+**Mode A** memakai provider LLM publik tanpa key (pollinations, LLM7, APIsFreeLLM, JarvisClaw) dengan fallback otomatis antar-provider. Deploy ke Vercel → langsung dapat `https://<project>.vercel.app/api/chat`.
+
+**Mode B** memakai `opencode serve` di perangkat/VPS, atau 9Router, sebagai upstream — Vercel jadi pintu depan. Lihat `deploy/9router/README.md`.
+
+---
+
+## Mulai cepat (Mode A)
+
+```bash
+# lokal
+node server.js
+curl -X POST http://127.0.0.1:3000/api/chat \
+  -H 'Content-Type: application/json' \
+  -d '{"prompt":"Jelaskan apa itu OpenCode dalam 2 kalimat."}'
+```
+
+Tanpa key, tanpa setup apa pun.
+
+---
+
+# Bagian lama: Mode B (OpenCode sebagai upstream)
 
 Sistem ini membuat **OpenCode** bisa dipakai lewat **API HTTP**, dari **perangkatmu** maupun dari **Vercel**, dengan **fallback otomatis**: kalau perangkat lokal sedang limit / mati, request otomatis dialihkan ke upstream cloud.
 
